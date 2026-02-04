@@ -1,10 +1,25 @@
+using RestASPNETcarleyson.Configurations;
+using RestASPNETcarleyson.Repositories;
+using RestASPNETcarleyson.Repositories.Implement;
+using RestASPNETcarleyson.Services;
+using RestASPNETcarleyson.Services.Implement;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddSerilogLogging();
 
 // Add services to the container.
 
 builder.Services.AddControllers();
 
-builder.Services.AddSingleton<RestASPNETcarleyson.Services.MathService>();
+builder.Services.AddDataBaseConfiguration(builder.Configuration);
+builder.Services.AddEvolveMigration(builder.Configuration, builder.Environment);
+
+builder.Services.AddScoped<IPersonServices, PersonServicesImplent>();
+builder.Services.AddScoped<IBookService, BookServicesImplement>();
+
+builder.Services.AddScoped(typeof(IRepository<>), typeof(GenericRepository<>));
+
 
 var app = builder.Build();
 
