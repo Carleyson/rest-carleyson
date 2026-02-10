@@ -1,11 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using RestASPNETcarleyson.Model;
+using RestASPNETcarleyson.Data.DTO.V1;
 using RestASPNETcarleyson.Services;
 
-namespace RestASPNETcarleyson.Controllers
+namespace RestASPNETcarleyson.Controllers.V1
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/[controller]/v1")]
     public class BookController : ControllerBase
     {
         private IBookService _bookService;
@@ -36,7 +36,7 @@ namespace RestASPNETcarleyson.Controllers
             return Ok(book);
         }
         [HttpPost]
-        public IActionResult Post([FromBody] Book book)
+        public IActionResult Post([FromBody] BookDTO book)
         {
             _logger.LogInformation("Creating new book: {title}", book.Title);
             var createdBook = _bookService.Create(book);
@@ -45,10 +45,12 @@ namespace RestASPNETcarleyson.Controllers
                 _logger.LogError("Failed to create book with title {title}", book.Title);
                 return NotFound();
             }
+            Response.Headers.Add("X-API-Deprecated", "true");
+            Response.Headers.Add("X-API-Deprecation-Info", "This API version is deprecated and will be removed in future releases. Please migrate to the latest version.");
             return Ok(createdBook);
         }
         [HttpPut]
-        public IActionResult Put([FromBody] Book book)
+        public IActionResult Put([FromBody] BookDTO book)
         {
             _logger.LogInformation("Updating book with ID {id}", book.Id);
             var updatedBook = _bookService.Update(book);

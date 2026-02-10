@@ -1,12 +1,10 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using RestASPNETcarleyson.Data.DTO;
-using RestASPNETcarleyson.Model;
+﻿using Microsoft.AspNetCore.Mvc;
+using RestASPNETcarleyson.Data.DTO.V1;
 using RestASPNETcarleyson.Services;
 
-namespace RestASPNETcarleyson.Controllers
+namespace RestASPNETcarleyson.Controllers.V1
 {
-    [Route("api/[controller]")]
+    [Route("api/[controller]/v1")]
     [ApiController]
     public class PersonController : ControllerBase
     {

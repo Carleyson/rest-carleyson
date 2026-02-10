@@ -26,5 +26,8 @@ namespace RestASPNETcarleyson.Model
         [Column("Gender", TypeName = "varchar(6)")]
         [MaxLength(6)]
         public string Gender { get; set; }
+
+        //[NotMapped]
+        //public DateTime? BirthDay { get; set; }
     }
 }

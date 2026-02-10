@@ -1,5 +1,5 @@
 ﻿using RestASPNETcarleyson.Data.Converter.Impl;
-using RestASPNETcarleyson.Data.DTO;
+using RestASPNETcarleyson.Data.DTO.V1;
 using RestASPNETcarleyson.Model;
 using RestASPNETcarleyson.Model.Context;
 using RestASPNETcarleyson.Repositories;

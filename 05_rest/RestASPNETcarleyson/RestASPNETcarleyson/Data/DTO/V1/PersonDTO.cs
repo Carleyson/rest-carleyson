@@ -1,4 +1,4 @@
-﻿namespace RestASPNETcarleyson.Data.DTO
+﻿namespace RestASPNETcarleyson.Data.DTO.V1
 {
     public class PersonDTO
     {

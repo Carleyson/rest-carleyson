@@ -17,6 +17,7 @@ builder.Services.AddEvolveMigration(builder.Configuration, builder.Environment);
 
 builder.Services.AddScoped<IPersonServices, PersonServicesImplent>();
 builder.Services.AddScoped<IBookService, BookServicesImplement>();
+builder.Services.AddScoped<PersonServicesImplentV2>();
 
 builder.Services.AddScoped(typeof(IRepository<>), typeof(GenericRepository<>));
 

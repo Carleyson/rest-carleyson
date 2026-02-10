@@ -1,5 +1,5 @@
 ﻿using RestASPNETcarleyson.Data.Converter.Contratc;
-using RestASPNETcarleyson.Data.DTO;
+using RestASPNETcarleyson.Data.DTO.V1;
 using RestASPNETcarleyson.Model;
 
 namespace RestASPNETcarleyson.Data.Converter.Impl
@@ -16,6 +16,7 @@ namespace RestASPNETcarleyson.Data.Converter.Impl
                 LastName = origin.LastName,
                 Address = origin.Address,
                 Gender = origin.Gender,
+                //BirthDay = origin.BirthDay
             };
         }
         public PersonDTO Parse(Person origin)
@@ -27,7 +28,9 @@ namespace RestASPNETcarleyson.Data.Converter.Impl
                 FirstName = origin.FirstName,
                 LastName = origin.LastName,
                 Address = origin.Address,
-                Gender = origin.Gender
+                Gender = origin.Gender,
+                //BirthDay = DateTime.Now // Mocking BirthDay as it's not present in the Person model. In a real scenario, you would need to handle this appropriately.
+                //BirthDay = origin.BirthDay ?? DateTime.Now
             };
         }
 

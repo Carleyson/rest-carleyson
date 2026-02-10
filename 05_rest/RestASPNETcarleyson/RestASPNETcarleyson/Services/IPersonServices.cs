@@ -1,4 +1,4 @@
-﻿using RestASPNETcarleyson.Data.DTO;
+﻿using RestASPNETcarleyson.Data.DTO.V1;
 
 namespace RestASPNETcarleyson.Services
 {
